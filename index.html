@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="2048" />
+  <meta name="theme-color" content="#0d0b22" />
+  <title>炫彩 2048 — Neon 2048</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="logo-2048">2048</span>
+        <div>
+          <h1>炫彩 2048</h1>
+          <span class="sub">NEON EDITION</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnMusic" class="icon-btn active" type="button" aria-label="背景音樂開關" title="背景音樂開關">🎵</button>
+        <button id="btnSound" class="icon-btn active" type="button" aria-label="音效開關" title="音效開關">🔊</button>
+        <button id="btnRestart" class="icon-btn" type="button" aria-label="新局" title="開始新局">↻</button>
+      </div>
+    </header>
+
+    <section class="stats-row">
+      <div class="stat-box">
+        <span class="label">SCORE</span>
+        <strong id="scoreVal">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">MAX TILE</span>
+        <strong id="maxTileVal" class="cyan">2</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">BEST</span>
+        <strong id="bestVal" class="gold">0</strong>
+      </div>
+    </section>
+
+    <main class="stage">
+      <div id="boardFrame" class="board-frame">
+        <canvas id="gameCanvas" width="420" height="420"></canvas>
+        <div id="calloutLayer" class="callout-layer" aria-live="polite"></div>
+
+        <!-- Win / Game Over Overlay -->
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <div id="overlayEmoji" class="overlay-emoji" aria-hidden="true">🏆✨</div>
+            <h2 id="overlayTitle">達成 2048！</h2>
+            <p id="overlayDesc">太神啦！你可以繼續挑戰 4096 或重新開局。</p>
+            <div class="result-box">
+              <div><span>目前分數</span><strong id="resScore">0</strong></div>
+              <div><span>最大方塊</span><strong id="resMax">2048</strong></div>
+              <div><span>歷史最高</span><strong id="resBest">0</strong></div>
+            </div>
+            <div class="overlay-actions">
+              <button id="btnContinue" class="primary-btn hidden" type="button">繼續無盡挑戰</button>
+              <button id="btnNewGame" class="primary-btn" type="button">開新局</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <button id="btnUndo" class="action-btn" type="button">↩ 撤銷 (<span id="undoLeft">5</span>)</button>
+      <div class="tip-text">上下左右滑動合併數字・進度自動存檔</div>
+    </footer>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

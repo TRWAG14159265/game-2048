@@ -1,0 +1,19 @@
+{
+  "name": "炫彩 2048 — Neon 2048",
+  "short_name": "2048",
+  "description": "專為 iPhone 單手滑動打造的炫彩霓虹 2048，支援撤銷步驟與自動存檔",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0b22",
+  "theme_color": "#0d0b22",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
